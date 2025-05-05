@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Course list</h1>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="text" class="form-control" name="q"
+             placeholder="Search..." value="{{ request.GET.q }}">
+        </div>
+        <div class="col-md-3">
+            <select name="platform" class="form-select">
+                <option value="">Platform</option>
+                <option value="coursera">Coursera</option>
+                <option value="edx">edX</option>
+                <option value="udemy">Udemy</option>
+                <option value="youtube">YouTube</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="difficulty" class="form-select">
+                <option value="">Difficulty</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-center">
+            <div class="form-check me-3">
+                <input class="form-check-input" type="checkbox" name="is_free" value="true"
+                    {% if request.GET.is_free == "true" %}checked{% endif%}>
+                <label class="form-check-label">Free only</label>
+
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+
+    <div class="row">
+        {% for course in courses %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'course_detail' slug=course.slug %}" class="fw-bold">
+                                {{ course.title }}</a> -
+                        </h5>
+                        <p class="card-text text-muted">
+                            {{ course.get_platform_display }} • {{ course.get_difficulty_display }} 
+
+                        </p>
+                    </div>
+                </div>
+                <p>
+                    {% if course.is_free %}
+                    <span class="badge bg-success">Free</span>
+                {% else %}
+                    <span class="badge bg-secondary">Paid</span>
+                {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p class="text-muted">No courses found.</p>
+        {% endfor %}
+        </div>
+    <p class="mt-4">
+        <a href="{% url 'add_course'%}" class="btn btn-success">Add New course</a>
+    </p>
+{% endblock %}
