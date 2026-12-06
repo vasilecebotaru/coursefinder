@@ -22,11 +22,7 @@ class LoginViewTests(TestCase):
             {'username': 'alice', 'password': VALID_PASSWORD},
         )
 
-        self.assertRedirects(
-            response,
-            settings.LOGIN_REDIRECT_URL,
-            fetch_redirect_response=False,
-        )
+        self.assertRedirects(response, reverse(settings.LOGIN_REDIRECT_URL))
         self.assertIn('_auth_user_id', self.client.session)
 
     def test_login_with_wrong_password_stays_anonymous(self):
