@@ -47,21 +47,23 @@
                     <div class="card-body">
                         <h5 class="card-title">
                             <a href="{% url 'course_detail' slug=course.slug %}" class="fw-bold">
-                                {{ course.title }}</a> -
+                                {{ course.title }}
+                            </a>
                         </h5>
                         <p class="card-text text-muted">
                             {{ course.get_platform_display }} • {{ course.get_difficulty_display }} 
 
                         </p>
+                        <p>
+                            {% if course.is_free %}
+                            <span class="badge bg-success">Free</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Paid</span>
+                        {% endif %}
+                        </p>
                     </div>
                 </div>
-                <p>
-                    {% if course.is_free %}
-                    <span class="badge bg-success">Free</span>
-                {% else %}
-                    <span class="badge bg-secondary">Paid</span>
-                {% endif %}
-                </p>
+               
             </div>
         {% empty %}
             <p class="text-muted">No courses found.</p>

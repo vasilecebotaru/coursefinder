@@ -1,8 +1,9 @@
-from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Course
 from .forms import CourseForm
+from .models import Course
+
 
 def course_list(request):
     query = request.GET.get('q')
@@ -34,7 +35,7 @@ def add_course(request):
         form = CourseForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('course_list')
+            return redirect('courses_list')
     else:
         form = CourseForm()
 
